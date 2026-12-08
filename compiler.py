@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""goonc: Übersetzer für die Goon-Sprache (.goon) nach Python."""
+"""compiler: Übersetzer für die Sprache (.lang) nach Python."""
 import re
 import sys
 from dataclasses import dataclass
 
 
-class GoonError(Exception):
-    """Fehler im Goon-Quelltext."""
+class SpracheError(Exception):
+    """Fehler im Quelltext."""
 
 
 @dataclass
@@ -70,7 +70,7 @@ def lex(line: str) -> list[Tok]:
     while pos < len(line):
         start = pos
         if line[pos] in "\"'":
-            raise GoonError("Anführungszeichen gibt es nicht, Strings stehen in (Klammern!)")
+            raise SpracheError("Anführungszeichen gibt es nicht, Strings stehen in (Klammern!)")
         if line[pos] == "(" and not starts_call(toks):
             found = string_at(line, pos)
             if found is not None:
@@ -79,7 +79,7 @@ def lex(line: str) -> list[Tok]:
                 continue
         m = TOKEN_RE.match(line, pos)
         if m is None:
-            raise GoonError(f"unbekanntes Zeichen {line[pos]!r}")
+            raise SpracheError(f"unbekanntes Zeichen {line[pos]!r}")
         pos = m.end()
         if m.lastgroup in ("ws", "comment"):
             continue
@@ -111,16 +111,16 @@ def translate_line(line: str) -> str:
     if last.kind == "op" and last.text == ":":
         body = toks[:-1]
         if not body:
-            raise GoonError("Doppelpunkt ohne Schlüsselwort")
+            raise SpracheError("Doppelpunkt ohne Schlüsselwort")
         kw = body[-1]
         if kw.kind == "name" and kw.text == "lowkey" and len(body) == 1:
             return f"{indent}else:"
         if kw.kind == "name" and kw.text in BLOCK_WORDS:
             head = body[:-1]
             if not head:
-                raise GoonError(f"'{kw.text}' braucht eine Bedingung oder einen Namen davor")
+                raise SpracheError(f"'{kw.text}' braucht eine Bedingung oder einen Namen davor")
             return f"{indent}{BLOCK_WORDS[kw.text]} {render(line, head)}:"
-        raise GoonError(f"unbekanntes Blockende {kw.text!r}")
+        raise SpracheError(f"unbekanntes Blockende {kw.text!r}")
 
     if last.kind == "name" and last.text in STMT_WORDS:
         head = toks[:-1]
@@ -135,20 +135,20 @@ def translate(src: str) -> str:
     for lineno, line in enumerate(src.splitlines(), start=1):
         try:
             out.append(translate_line(line))
-        except GoonError as e:
-            raise GoonError(f"Zeile {lineno}: {e}") from None
+        except SpracheError as e:
+            raise SpracheError(f"Zeile {lineno}: {e}") from None
     return "\n".join(out) + "\n"
 
 
 def main() -> None:
     if len(sys.argv) not in (2, 3):
-        sys.exit("Aufruf: python goonc.py datei.goon [--py]")
+        sys.exit("Aufruf: python compiler.py datei.lang [--py]")
     path = sys.argv[1]
     with open(path, encoding="utf-8") as f:
         try:
             code = translate(f.read())
-        except GoonError as e:
-            sys.exit(f"Goon-Fehler in {path}, {e}")
+        except SpracheError as e:
+            sys.exit(f"Fehler in {path}, {e}")
     if len(sys.argv) == 3 and sys.argv[2] == "--py":
         print(code)
         return

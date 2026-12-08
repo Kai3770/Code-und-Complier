@@ -1,4 +1,4 @@
-GOON-SPRACHE - LEGENDE
+SPRACHE - LEGENDE
 ======================
 
 SCHLUESSELWOERTER
@@ -53,5 +53,5 @@ sing(n) obey:
 
 AUSFUEHREN
 ----------
-python goonc.py datei.goon          Programm ausfuehren
-python goonc.py datei.goon --py     uebersetztes Python anzeigen
+python compiler.py datei.lang          Programm ausfuehren
+python compiler.py datei.lang --py     uebersetztes Python anzeigen
