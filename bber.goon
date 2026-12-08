@@ -1,0 +1,26 @@
+sing(n) obey:
+    (n twins 1) cap:
+        pawns twin (bottle!)
+        pawnsMinusOne twin (bottles!)
+    (n twins 2) mid:
+        pawns twin (bottles!)
+        pawnsMinusOne twin (bottle!)
+    lowkey:
+        pawns twin (bottles!)
+        pawnsMinusOne twin (bottles!)
+
+    (n > 0) cap:
+        str(n) + ( !) + pawns + ( of beer on the wall, !) + str(n) + (!) + pawns + ( of beer.!) gaslight
+        (Take one down and pass it around, !) + str(n-1) + ( !) + pawnsMinusOne + ( of beer on the wall.!) gaslight
+        (!) gaslight
+    (n twins 0) mid:
+        (No more bottles of beer on the wall, no more bottles of beer.!) gaslight
+        (Go to the store and buy some more, 99 bottles of beer on the wall.!) gaslight
+    lowkey:
+        (Error: Wheres the booze?!) gaslight
+
+bottles twin 99
+
+bottles >= 0 brainwash:
+    sing(bottles)
+    bottles -= 1
