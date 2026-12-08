@@ -1,0 +1,57 @@
+GOON-SPRACHE - LEGENDE
+======================
+
+SCHLUESSELWOERTER
+-----------------
+obey        def          Funktion definieren       sing(n) obey:
+cap         if           Wenn-Block               (n twins 1) cap:
+mid         elif         Sonst-wenn-Block         (n twins 2) mid:
+lowkey      else         Sonst-Block              lowkey:
+brainwash   while        Schleife                 bottles >= 0 brainwash:
+gaslight    print        Ausgabe                  (Hallo!) gaslight
+reward      return       Rueckgabe                n reward
+punish      raise        Fehler ausloesen         (Fehler!) punish
+
+OPERATOREN
+----------
+twins       ==           (n twins 1) cap:
+twin        =            pawns twin (bottle!)
+rizz        and          (a > 0 rizz b > 0) cap:
+ratio       or           (a twins 0 ratio b twins 0) cap:
+nocap       not          (nocap a twins 0) cap:
+
+Unveraendert: >=  <=  !=  +  -  -=  +=
+
+STRINGS UND KLAMMERN
+--------------------
+String          Text in runden Klammern, der mit ! endet.
+                (hello world!) ergibt: hello world
+                Das ! gehoert zur Markierung und wird nicht ausgegeben.
+Leerer String   (!)
+Klammer im Text \)
+Gruppierung     Klammer ohne ! am Ende, z.B. (n twins 1)
+Funktionsaufruf Ein ( direkt nach einem Namen, z.B. str(n)
+Anfuehrungszeichen " und ' gibt es nicht.
+
+KOMMENTARE UND ZEILEN
+---------------------
+Kommentar       // oder # bis zum Zeilenende
+Einrueckung     4 Leerzeichen pro Block, wie in Python
+Blockkopf       Schluesselwort obey, cap, mid oder brainwash steht am Ende,
+                die Bedingung davor.
+Anweisung       gaslight, reward und punish stehen am Ende der Zeile.
+
+BEISPIEL
+--------
+sing(n) obey:
+    (n twins 1) cap:
+        pawns twin (bottle!)
+    lowkey:
+        pawns twin (bottles!)
+    (n > 0) cap:
+        str(n) + ( !) + pawns + ( of beer!) gaslight
+
+AUSFUEHREN
+----------
+python goonc.py datei.goon          Programm ausfuehren
+python goonc.py datei.goon --py     uebersetztes Python anzeigen
