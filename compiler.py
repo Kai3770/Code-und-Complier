@@ -25,7 +25,7 @@ TOKEN_RE = re.compile(r"""
     | (?P<op>==|!=|>=|<=|\+=|-=|\*=|/=|[^\s\w"'])
 """, re.VERBOSE)
 
-BLOCK_WORDS = {"obey": "def", "cap": "if", "mid": "elif", "brainwash": "while"}
+BLOCK_WORDS = {"obey": "def", "cap": "if", "mid": "elif", "lowkey": "elif", "brainwash": "while"}
 STMT_WORDS = {
     "gaslight": "print({})",
     "reward": "return {}",
