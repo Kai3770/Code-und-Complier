@@ -1,0 +1,16 @@
+// === Vergleiche: >=, <=, != ===
+alter twin 18
+(alter >= 18) cap:
+    (volljaehrig!) gaslight
+(alter <= 12) cap:
+    (Kind!) gaslight
+(alter != 30) cap:
+    (nicht dreissig!) gaslight
+
+// === Rechnen: *=, /=, *, /, Dezimalzahlen ===
+preis twin 10
+preis *= 2
+preis /= 4
+preis gaslight
+groesse twin 2.5
+(groesse - 1) * 2 / 4 gaslight
