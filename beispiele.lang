@@ -1,0 +1,49 @@
+// === Kommentare mit // und # ===
+# Das hier ist auch ein Kommentar
+
+// === obey, reward ===
+addiere(a, b) obey:
+    a + b reward
+
+// === obey, gaslight, Strings ===
+begruesse(name) obey:
+    (Hallo !) + name + (!) gaslight
+
+// === punish, cap, Gruppierung ===
+pruefe(x) obey:
+    (x < 0) cap:
+        (Negativ nicht erlaubt!) punish
+    x reward
+
+// === twin, twins, cap, mid, lowkey ===
+zahl twin 2
+(zahl twins 1) cap:
+    (eins!) gaslight
+(zahl twins 2) mid:
+    (zwei!) gaslight
+lowkey:
+    (andere!) gaslight
+
+// === rizz, ratio, nocap ===
+(zahl > 0 rizz zahl < 10) cap:
+    (klein!) gaslight
+(zahl twins 0 ratio zahl twins 20) cap:
+    (Rand!) gaslight
+(nocap zahl twins 5) cap:
+    (nicht fuenf!) gaslight
+
+// === brainwash, -=, += ===
+zaehler twin 3
+zaehler > 0 brainwash:
+    zaehler gaslight
+    zaehler -= 1
+summe twin 0
+summe += 5
+summe gaslight
+
+// === Aufrufe, Escape \), leerer String ===
+addiere(2, 3) gaslight
+begruesse((Welt!))
+(Hinweis \) wichtig!) gaslight
+(!) gaslight
+pruefe(5) gaslight
